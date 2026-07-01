@@ -1,0 +1,1718 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turkish History Journey</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #16201f;
+      --muted: #5a6664;
+      --paper: #f7f7f2;
+      --surface: #ffffff;
+      --line: rgba(22, 32, 31, 0.14);
+      --accent: #0f766e;
+      --accent-2: #c2410c;
+      --accent-3: #ca8a04;
+      --shadow: 0 18px 50px rgba(17, 24, 39, 0.13);
+      --stage-top: #dceffc;
+      --stage-mid: #f3e7cb;
+      --stage-ground: #657c57;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0)),
+        var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+    }
+
+    .app {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 44px;
+    }
+
+    .mast {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: end;
+      padding: 8px 0 18px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.25rem;
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      max-width: 780px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .status {
+      display: grid;
+      gap: 8px;
+      justify-items: end;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .status strong {
+      color: var(--ink);
+      font-size: 1.15rem;
+    }
+
+    .icon-button,
+    .command-button,
+    .choice-button,
+    .tab-button,
+    .era-button,
+    .chip-button {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.72);
+      cursor: pointer;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, color 180ms ease;
+    }
+
+    .icon-button:hover,
+    .command-button:hover,
+    .choice-button:hover,
+    .tab-button:hover,
+    .era-button:hover,
+    .chip-button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(22, 32, 31, 0.28);
+      background: #ffffff;
+    }
+
+    .icon-button {
+      width: 40px;
+      height: 40px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 8px;
+      font-weight: 900;
+    }
+
+    .command-button {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 8px;
+      font-weight: 800;
+    }
+
+    .command-button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .era-strip {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(58px, 1fr));
+      gap: 8px;
+      margin: 0 0 18px;
+    }
+
+    .era-button {
+      min-height: 58px;
+      border-radius: 8px;
+      padding: 8px;
+      text-align: left;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .era-button::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--era-color, var(--accent));
+      opacity: 0.85;
+    }
+
+    .era-button[aria-current="true"] {
+      background: #16201f;
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .era-button .num {
+      display: block;
+      color: inherit;
+      font-weight: 900;
+      font-size: 0.85rem;
+      opacity: 0.78;
+    }
+
+    .era-button .name {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      line-height: 1.15;
+      font-weight: 800;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.7fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .stage {
+      min-height: 410px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      background:
+        linear-gradient(180deg, var(--stage-top) 0%, var(--stage-mid) 58%, var(--stage-ground) 100%);
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+
+    .stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.44), transparent 22%),
+        linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+      opacity: 0.8;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .stage.flash .era-scene {
+      animation: scene-arrive 580ms ease both;
+    }
+
+    .era-scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .stage-copy {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 22px;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: end;
+    }
+
+    .stage-title {
+      max-width: 760px;
+      padding: 18px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(14px);
+    }
+
+    .range {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-2);
+      font-size: 0.84rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .range::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-2);
+    }
+
+    .stage h2 {
+      margin: 8px 0;
+      font-size: 1.85rem;
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .stage p {
+      margin: 0;
+      color: #33403e;
+      line-height: 1.48;
+      font-weight: 600;
+    }
+
+    .stage-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+    }
+
+    .side-panel,
+    .workbench,
+    .source-note {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.07);
+    }
+
+    .side-panel {
+      padding: 18px;
+      display: grid;
+      align-content: start;
+      gap: 14px;
+    }
+
+    .panel-label {
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .meter {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(22, 32, 31, 0.09);
+      overflow: hidden;
+    }
+
+    .meter span {
+      display: block;
+      height: 100%;
+      width: var(--progress, 0%);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      transition: width 260ms ease;
+    }
+
+    .side-number {
+      margin: 0;
+      font-size: 2.2rem;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .small-copy {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 0.92rem;
+    }
+
+    .focus-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .focus-list li {
+      border-left: 4px solid var(--accent);
+      padding: 8px 10px;
+      background: rgba(22, 32, 31, 0.04);
+      border-radius: 6px;
+      color: #25312f;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .workbench {
+      margin-top: 18px;
+      overflow: hidden;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--line);
+      overflow-x: auto;
+      background: rgba(255, 255, 255, 0.64);
+    }
+
+    .tab-button {
+      min-width: 112px;
+      min-height: 48px;
+      border: 0;
+      border-right: 1px solid var(--line);
+      border-radius: 0;
+      background: transparent;
+      font-weight: 900;
+    }
+
+    .tab-button[aria-selected="true"] {
+      color: #fff;
+      background: var(--accent);
+    }
+
+    .panel-content {
+      padding: 20px;
+    }
+
+    .era-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(250px, 0.72fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .fact-card,
+    .event-card,
+    .mini-card,
+    .ledger-card,
+    .identity-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 14px;
+    }
+
+    .fact-card h3,
+    .mini-card h3,
+    .ledger-card h3,
+    .identity-card h3 {
+      margin: 0 0 8px;
+      font-size: 0.84rem;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .fact-card p,
+    .event-card p,
+    .mini-card p,
+    .ledger-card p,
+    .identity-card p {
+      margin: 0;
+      color: #2f3c3a;
+      line-height: 1.48;
+    }
+
+    .event-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .event-card {
+      display: grid;
+      grid-template-columns: 94px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    .date-badge {
+      color: #fff;
+      background: #16201f;
+      border-radius: 8px;
+      min-height: 38px;
+      display: grid;
+      place-items: center;
+      padding: 6px;
+      font-weight: 900;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    .mini-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(22, 32, 31, 0.06);
+      color: #25312f;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .quiz-layout,
+    .identity-layout,
+    .ledger-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 0.65fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .quiz-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 18px;
+    }
+
+    .quiz-card h3 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      line-height: 1.25;
+    }
+
+    .choices {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .choice-button {
+      min-height: 46px;
+      border-radius: 8px;
+      padding: 10px 12px;
+      text-align: left;
+      font-weight: 800;
+    }
+
+    .choice-button.correct {
+      border-color: #15803d;
+      background: #dcfce7;
+    }
+
+    .choice-button.wrong {
+      border-color: #b91c1c;
+      background: #fee2e2;
+    }
+
+    .feedback {
+      min-height: 48px;
+      margin-top: 14px;
+      color: #25312f;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .order-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .chip-area {
+      min-height: 260px;
+      border: 1px dashed rgba(22, 32, 31, 0.25);
+      border-radius: 8px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.6);
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 8px;
+    }
+
+    .chip-button {
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #fff;
+      font-size: 0.86rem;
+      line-height: 1.25;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .chip-button.picked {
+      background: #16201f;
+      color: #fff;
+      border-color: #16201f;
+    }
+
+    .lens-bars {
+      display: grid;
+      gap: 12px;
+      margin: 0 0 16px;
+    }
+
+    .lens-row {
+      display: grid;
+      grid-template-columns: 170px minmax(0, 1fr) 70px;
+      gap: 10px;
+      align-items: center;
+      font-weight: 800;
+    }
+
+    .bar {
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(22, 32, 31, 0.08);
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      width: var(--w);
+      background: var(--c);
+    }
+
+    .ledger-list,
+    .identity-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .ledger-card {
+      display: grid;
+      gap: 10px;
+    }
+
+    .ledger-card.reviewed {
+      border-color: rgba(21, 128, 61, 0.42);
+      background: #f0fdf4;
+    }
+
+    .source-note {
+      margin-top: 18px;
+      padding: 14px 16px;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 0.9rem;
+    }
+
+    .source-note strong {
+      color: var(--ink);
+    }
+
+    .sun,
+    .cloud,
+    .rider,
+    .caravan,
+    .ship,
+    .banner,
+    .spark,
+    .smoke,
+    .bridge-light {
+      transform-origin: center;
+    }
+
+    .sun {
+      animation: sun-drift 16s ease-in-out infinite alternate;
+    }
+
+    .cloud {
+      animation: cloud-drift 18s linear infinite;
+    }
+
+    .rider,
+    .caravan,
+    .ship {
+      animation: travel 9s ease-in-out infinite alternate;
+    }
+
+    .banner,
+    .spark {
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    .smoke {
+      animation: smoke-rise 4.5s ease-in-out infinite;
+    }
+
+    .bridge-light {
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes scene-arrive {
+      from {
+        opacity: 0;
+        transform: scale(1.025) translateX(18px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateX(0);
+      }
+    }
+
+    @keyframes sun-drift {
+      from { transform: translate(0, 0); }
+      to { transform: translate(18px, 9px); }
+    }
+
+    @keyframes cloud-drift {
+      from { transform: translateX(-80px); }
+      to { transform: translateX(120px); }
+    }
+
+    @keyframes travel {
+      from { transform: translateX(-18px); }
+      to { transform: translateX(24px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.55; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+
+    @keyframes smoke-rise {
+      0% { opacity: 0.12; transform: translateY(18px) scale(0.88); }
+      50% { opacity: 0.38; }
+      100% { opacity: 0; transform: translateY(-34px) scale(1.14); }
+    }
+
+    @media (max-width: 940px) {
+      .mast,
+      .hero-grid,
+      .era-layout,
+      .quiz-layout,
+      .identity-layout,
+      .ledger-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .status {
+        justify-items: start;
+      }
+
+      .era-strip {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .stage-copy {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+
+      .stage-actions {
+        justify-self: start;
+      }
+
+      .fact-grid,
+      .order-board {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .app {
+        width: min(100% - 20px, 1180px);
+        padding-top: 14px;
+      }
+
+      h1 {
+        font-size: 1.7rem;
+      }
+
+      .subtitle {
+        font-size: 0.94rem;
+      }
+
+      .era-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stage {
+        min-height: 520px;
+      }
+
+      .stage-title {
+        padding: 14px;
+      }
+
+      .stage h2 {
+        font-size: 1.45rem;
+      }
+
+      .event-card {
+        grid-template-columns: 1fr;
+      }
+
+      .lens-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="mast">
+      <div>
+        <p class="eyebrow">Turkish history learning journey</p>
+        <h1>From the Steppes to the Republic of 2026</h1>
+        <p class="subtitle">A single-file interactive app built from the uploaded PDF, designed to make eras, people, victories, wounds, and memory stick.</p>
+      </div>
+      <div class="status">
+        <span>Era mastery <strong id="masteryText">0/10</strong></span>
+        <div class="meter" aria-label="Era mastery progress"><span id="masteryMeter"></span></div>
+        <button class="command-button" id="resetProgress" type="button">Reset Progress</button>
+      </div>
+    </header>
+
+    <nav class="era-strip" id="eraStrip" aria-label="Historical eras"></nav>
+
+    <main class="hero-grid">
+      <section class="stage" id="stage" aria-live="polite">
+        <svg class="era-scene" id="eraScene" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animated era scene"></svg>
+        <div class="stage-copy">
+          <div class="stage-title">
+            <span class="range" id="eraRange"></span>
+            <h2 id="eraTitle"></h2>
+            <p id="eraBigIdea"></p>
+          </div>
+          <div class="stage-actions">
+            <button class="icon-button" id="prevEra" type="button" aria-label="Previous era">&lt;</button>
+            <button class="command-button primary" id="markEra" type="button">Mark Learned</button>
+            <button class="icon-button" id="nextEra" type="button" aria-label="Next era">&gt;</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <p class="panel-label">Memory hook</p>
+        <p class="side-number" id="eraNumber">01</p>
+        <p class="small-copy" id="memoryHook"></p>
+        <ul class="focus-list" id="focusList"></ul>
+      </aside>
+    </main>
+
+    <section class="workbench">
+      <div class="tabs" role="tablist" aria-label="Learning modes">
+        <button class="tab-button" type="button" data-tab="era" aria-selected="true">Era</button>
+        <button class="tab-button" type="button" data-tab="quiz" aria-selected="false">Quiz</button>
+        <button class="tab-button" type="button" data-tab="order" aria-selected="false">Order</button>
+        <button class="tab-button" type="button" data-tab="identity" aria-selected="false">Identity</button>
+        <button class="tab-button" type="button" data-tab="ledger" aria-selected="false">Ledger</button>
+      </div>
+      <div class="panel-content" id="panelContent"></div>
+    </section>
+
+    <section class="source-note">
+      <strong>Source note:</strong> This version follows the uploaded PDF as a source snapshot through early May 2026. Modern political items are presented as the PDF frames them, not as a live news feed.
+    </section>
+  </div>
+
+  <script>
+    const eras = [
+      {
+        id: "steppe",
+        short: "Steppe",
+        title: "Proto-Turkic Origins and Steppe Khaganates",
+        range: "pre-6th c. to 10th c.",
+        color: "#0f766e",
+        accent: "#a16207",
+        top: "#d6f0f0",
+        mid: "#f2dfb8",
+        ground: "#61784e",
+        scene: "steppe",
+        bigIdea: "Turk began as a political and linguistic identity in Inner Asia, layered over mixed peoples, trade languages, and steppe confederations.",
+        memory: "Remember: the first state to call itself Turk was the Gokturk Khaganate in 552 CE.",
+        focus: ["Mixed Inner Asian origins", "Gokturk statecraft", "Orkhon inscriptions", "Tengrism and successor khaganates"],
+        power: "The Gokturks built a land empire from Manchuria toward the Black Sea and left the earliest major Turkic texts.",
+        truth: "The Xiongnu and Huns were multi-ethnic confederations. Treating modern Turks as direct descendants of Attila is mythology, not history.",
+        remember: "Turkic identity starts as language, power, and political belonging, not a pure race.",
+        people: ["Bumin Qaghan", "Istemi", "Ilterish Qaghan", "Kul Tigin", "Bilge Khagan", "Yollug Tigin"],
+        places: ["Mongolia", "Altai", "Orkhon Valley", "Silk Road", "Tang China"],
+        events: [
+          { date: "3rd c. BCE", sort: -300, text: "Xiongnu confederation appears north of Han China." },
+          { date: "552", sort: 552, text: "Bumin Qaghan founds the First Gokturk Khaganate." },
+          { date: "682", sort: 682, text: "Second Gokturk Khaganate rises after Tang domination." },
+          { date: "731-734", sort: 731, text: "Kul Tigin and Bilge Khagan inscriptions preserve Old Turkic political memory." },
+          { date: "744", sort: 744, text: "Uyghur Khaganate replaces the Second Khaganate." }
+        ],
+        quiz: {
+          question: "Which state was the first to use Turk as a political self-designation?",
+          choices: ["Gokturk Khaganate", "Ghaznavid Empire", "Ottoman Empire", "Safavid Empire"],
+          answer: 0,
+          why: "The PDF identifies the First Gokturk Khaganate, founded in 552 CE, as the first state to use Turk as a political name."
+        }
+      },
+      {
+        id: "seljuk",
+        short: "Seljuk",
+        title: "Westward Migration, Islam, and the Seljuks",
+        range: "9th to 13th c.",
+        color: "#7c3aed",
+        accent: "#15803d",
+        top: "#e7ddff",
+        mid: "#f0e6c8",
+        ground: "#6f7f50",
+        scene: "caravan",
+        bigIdea: "Oghuz Turks moved west, Islamized through frontier and Sufi networks, and turned Anatolia into a Turkish-speaking Muslim homeland over centuries.",
+        memory: "Remember: Manzikert opened the door, but Turkification took roughly four centuries.",
+        focus: ["Oghuz migration", "Sufi Islamization", "Great Seljuks", "Manzikert", "Sultanate of Rum"],
+        power: "The Great Seljuks captured Baghdad, ruled from Anatolia to Central Asia, and fused Turkic military power with Persianate high culture.",
+        truth: "Turkification was not replacement. It mixed conversion, intermarriage, language shift, violence, and accommodation.",
+        remember: "Anatolia became Turkish by process, not by a single battle.",
+        people: ["Tughril Beg", "Alp Arslan", "Malik Shah", "Nizam al-Mulk", "Rumi"],
+        places: ["Transoxiana", "Baghdad", "Manzikert", "Konya", "Kose Dag"],
+        events: [
+          { date: "840-1212", sort: 840, text: "Karakhanids become the first major Turkic Muslim dynasty." },
+          { date: "1037", sort: 1037, text: "Great Seljuk Empire begins under Tughril Beg." },
+          { date: "1055", sort: 1055, text: "Seljuks enter Baghdad and reduce the Abbasid caliph to a figurehead." },
+          { date: "1071", sort: 1071, text: "Alp Arslan defeats Byzantium at Manzikert." },
+          { date: "1243", sort: 1243, text: "Mongols defeat the Sultanate of Rum at Kose Dag." }
+        ],
+        quiz: {
+          question: "What made Manzikert historically decisive in the PDF's framing?",
+          choices: ["It immediately replaced Anatolia's population", "It weakened Byzantine control and opened a long Turkification process", "It founded the Ottoman Empire", "It ended the Mongol invasion"],
+          answer: 1,
+          why: "The battle mattered because Byzantine civil conflict after the defeat opened Anatolia to gradual Turkmen settlement and cultural change."
+        }
+      },
+      {
+        id: "ottoman-rise",
+        short: "Ottomans",
+        title: "Beyliks and the Rise of the Ottomans",
+        range: "13th to 15th c.",
+        color: "#b91c1c",
+        accent: "#0f766e",
+        top: "#f7d7d7",
+        mid: "#ead5bb",
+        ground: "#4f6f55",
+        scene: "walls",
+        bigIdea: "A small frontier beylik became an empire by absorbing border warriors, converts, Balkan elites, and Byzantine imperial ambition.",
+        memory: "Remember: the Ottomans rose by crossing frontiers, not by staying in one ethnic lane.",
+        focus: ["Osman and frontier rule", "Balkan expansion", "Devshirme", "Janissaries", "Constantinople"],
+        power: "Mehmed II's conquest of Constantinople in 1453 turned the Ottomans into heirs of Eastern Rome.",
+        truth: "The devshirme created elite mobility and a powerful military, but it was also forced conversion and family separation.",
+        remember: "Ottoman strength came from imperial absorption: Greek, Balkan, Turkish, Muslim, Christian, and Jewish worlds met inside one machine.",
+        people: ["Osman I", "Murad I", "Bayezid I", "Timur", "Mehmed II", "Gennadius II"],
+        places: ["Sogut", "Edirne", "Kosovo", "Ankara", "Constantinople"],
+        events: [
+          { date: "c. 1299", sort: 1299, text: "Osman's frontier beylik begins its rise." },
+          { date: "1389", sort: 1389, text: "Murad I wins at Kosovo but dies on the battlefield." },
+          { date: "1402", sort: 1402, text: "Timur captures Bayezid I at Ankara, triggering the Interregnum." },
+          { date: "1402-1413", sort: 1402.1, text: "Ottoman Interregnum fragments the dynasty." },
+          { date: "1453", sort: 1453, text: "Mehmed II conquers Constantinople." }
+        ],
+        quiz: {
+          question: "What was the devshirme?",
+          choices: ["A Sufi order in Konya", "A levy of Christian boys trained for Ottoman service", "A trade treaty with Venice", "A reform parliament"],
+          answer: 1,
+          why: "The PDF treats devshirme as both coercive removal and a route into Janissary or bureaucratic power."
+        }
+      },
+      {
+        id: "apogee",
+        short: "Apogee",
+        title: "Ottoman Apogee",
+        range: "15th to 17th c.",
+        color: "#ca8a04",
+        accent: "#0e7490",
+        top: "#fee8a9",
+        mid: "#efd5bb",
+        ground: "#4e715c",
+        scene: "dome",
+        bigIdea: "The empire reached military, legal, architectural, and diplomatic height while remaining a hierarchy built on slavery, sectarian control, and unequal citizenship.",
+        memory: "Remember: Suleyman was the Magnificent in Europe, but Kanuni - the Lawgiver - at home.",
+        focus: ["Selim I", "Caliphate claim", "Suleyman's law", "Sultanate of Women", "Religious diversity"],
+        power: "Suleyman's reign harmonized imperial law, expanded power into Hungary and the Mediterranean, and made the Ottoman system feel world-historical.",
+        truth: "Selim I's violence against Qizilbash/Alevis and the empire's slave systems sit beside its achievements.",
+        remember: "Golden ages are rarely clean. The PDF wants you to hold brilliance and brutality together.",
+        people: ["Selim I", "Shah Ismail", "Suleyman I", "Hurrem Sultan", "Kosem Sultan", "Bayezid II"],
+        places: ["Caldiran", "Egypt", "Mecca", "Medina", "Vienna", "Salonica"],
+        events: [
+          { date: "1492", sort: 1492, text: "Bayezid II welcomes many Sephardic Jews expelled from Spain." },
+          { date: "1514", sort: 1514, text: "Selim I defeats Safavids at Chaldiran after mass persecution of Qizilbash/Alevis." },
+          { date: "1516-1517", sort: 1516, text: "Ottomans conquer Mamluk Syria, Egypt, Mecca, and Medina." },
+          { date: "1520-1566", sort: 1520, text: "Suleyman's reign marks the classical Ottoman peak." },
+          { date: "1683", sort: 1683, text: "Failed siege of Vienna signals a turning point in Europe." }
+        ],
+        quiz: {
+          question: "Why did Ottoman subjects call Suleyman Kanuni?",
+          choices: ["He founded the Janissaries", "He codified and harmonized imperial law", "He conquered Constantinople", "He abolished slavery"],
+          answer: 1,
+          why: "Kanuni means Lawgiver. The PDF emphasizes his legal codification as much as his military reputation."
+        }
+      },
+      {
+        id: "reform",
+        short: "Reform",
+        title: "Stagnation, Decline, and Reform",
+        range: "18th to 19th c.",
+        color: "#2563eb",
+        accent: "#b45309",
+        top: "#dbeafe",
+        mid: "#e8dfc6",
+        ground: "#5b6f64",
+        scene: "telegraph",
+        bigIdea: "The empire retreated, reformed, and radicalized under pressure from nationalism, great-power intervention, and its own unresolved inequalities.",
+        memory: "Remember: Tanzimat promised equality but could not solve the empire's identity crisis.",
+        focus: ["Karlowitz", "Tanzimat", "Greek independence", "Hamidian massacres", "Young Turks", "Balkan Wars"],
+        power: "The Tanzimat rebuilt law, schools, infrastructure, and citizenship ideals around modern state forms.",
+        truth: "Reform existed beside mass violence, especially the Hamidian massacres and ethnic cleansing of the Balkan Wars.",
+        remember: "Late Ottoman history is a pressure cooker: reform, fear, nationalism, refugees, and state violence.",
+        people: ["Mahmud II", "Abdulhamid II", "Talaat Pasha", "Enver Pasha", "Cemal Pasha"],
+        places: ["Karlowitz", "Chios", "Sasun", "Urfa", "Balkans", "Istanbul"],
+        events: [
+          { date: "1699", sort: 1699, text: "Treaty of Karlowitz marks the first major Ottoman territorial loss." },
+          { date: "1826", sort: 1826, text: "Mahmud II destroys the Janissaries." },
+          { date: "1839-1876", sort: 1839, text: "Tanzimat reforms promise legal equality and modern administration." },
+          { date: "1894-1896", sort: 1894, text: "Hamidian massacres kill large numbers of Armenians." },
+          { date: "1912-1913", sort: 1912, text: "Balkan Wars shrink Ottoman Europe and send Muslim refugees into Anatolia." }
+        ],
+        quiz: {
+          question: "What was the Tanzimat?",
+          choices: ["A nomadic confederation", "A reform era promising legal and administrative modernization", "A Janissary revolt", "A treaty ending World War I"],
+          answer: 1,
+          why: "The Tanzimat, from 1839 to 1876, reorganized law, schools, infrastructure, and the status of non-Muslim subjects."
+        }
+      },
+      {
+        id: "empire-end",
+        short: "Collapse",
+        title: "World War I, Genocide, and End of Empire",
+        range: "1914 to 1923",
+        color: "#7f1d1d",
+        accent: "#475569",
+        top: "#ead2d2",
+        mid: "#d8d2c4",
+        ground: "#514844",
+        scene: "fracture",
+        bigIdea: "World War I ended the Ottoman Empire through total war, genocide, imperial partition, resistance, and a new national border.",
+        memory: "Remember: Lausanne replaced Sevres and locked in the Republic's borders, but also a transformed demography.",
+        focus: ["CUP war policy", "Armenian Genocide", "Sayfo and Greek Genocide", "War of Independence", "Lausanne exchange"],
+        power: "Mustafa Kemal's movement defeated the harsh Sevres settlement and forced international recognition at Lausanne.",
+        truth: "The PDF centers the Armenian Genocide, Sayfo, and Greek Genocide as core events of the Ottoman collapse, not side notes.",
+        remember: "This era is both national survival and catastrophic removal of Anatolia's Christian peoples.",
+        people: ["Talaat Pasha", "Enver Pasha", "Mustafa Kemal", "Soghomon Tehlirian", "Sharif Hussein", "Chrysostomos"],
+        places: ["Sarikamish", "Deir ez-Zor", "Samsun", "Sakarya", "Dumlupinar", "Smyrna/Izmir", "Lausanne"],
+        events: [
+          { date: "1914", sort: 1914, text: "CUP enters World War I on the side of Germany." },
+          { date: "24 Apr 1915", sort: 1915.04, text: "Armenian leaders are arrested in Constantinople." },
+          { date: "1919", sort: 1919, text: "Mustafa Kemal lands at Samsun and organizes resistance." },
+          { date: "1920", sort: 1920, text: "Treaty of Sevres proposes partition and minority states." },
+          { date: "1923", sort: 1923, text: "Treaty of Lausanne recognizes modern Turkey and population exchange." }
+        ],
+        quiz: {
+          question: "What did the Treaty of Lausanne do in the PDF's account?",
+          choices: ["Restored the Ottoman caliphate", "Recognized Turkey within roughly current borders and formalized population exchange", "Founded the Gokturk state", "Opened EU negotiations"],
+          answer: 1,
+          why: "Lausanne replaced Sevres, recognized the Republic's borders, and accompanied a forced Greek-Turkish population exchange."
+        }
+      },
+      {
+        id: "republic",
+        short: "Republic",
+        title: "The Ataturk Era",
+        range: "1923 to 1938",
+        color: "#dc2626",
+        accent: "#0f766e",
+        top: "#ffe2df",
+        mid: "#f2ddc2",
+        ground: "#65705f",
+        scene: "republic",
+        bigIdea: "The Republic built secular modern citizenship with breathtaking reforms, but did so through one-party authoritarianism and coercive nation-making.",
+        memory: "Remember: hold Ataturk in balance - independence and reform, plus repression and exclusion.",
+        focus: ["Republic proclaimed", "Caliphate abolished", "Latin alphabet", "Women's suffrage", "Kurdish suppression", "Dersim", "Wealth Tax"],
+        power: "The Republic abolished the sultanate and caliphate, secularized law, changed the alphabet, and gave women national suffrage in 1934.",
+        truth: "The same state denied Kurdish identity, crushed rebellions, carried out Dersim, and later used the Wealth Tax against minorities.",
+        remember: "Either saint-only or villain-only history becomes propaganda. Balance is the point.",
+        people: ["Mustafa Kemal Ataturk", "Ismet Inonu", "Sheikh Said", "Seyid Riza", "Sabiha Gokcen", "Sukru Saracoglu"],
+        places: ["Ankara", "Diyarbakir", "Ararat", "Dersim/Tunceli", "Askale"],
+        events: [
+          { date: "1923", sort: 1923, text: "Republic is proclaimed on 29 October." },
+          { date: "1924", sort: 1924, text: "Caliphate is abolished." },
+          { date: "1928", sort: 1928, text: "Latin alphabet replaces Ottoman Arabic script." },
+          { date: "1934", sort: 1934, text: "Women gain full national suffrage." },
+          { date: "1937-1938", sort: 1937, text: "Dersim is bombed, depopulated, and remembered as a state massacre." }
+        ],
+        quiz: {
+          question: "Which pair captures the PDF's balanced view of early Republican Turkey?",
+          choices: ["Only liberation, no coercion", "Only coercion, no accomplishments", "Transformative reforms plus authoritarian nation-making", "Foreign occupation plus no reform"],
+          answer: 2,
+          why: "The PDF emphasizes both the real achievements of the Republic and the coercive means used to impose them."
+        }
+      },
+      {
+        id: "cold-war",
+        short: "Coups",
+        title: "Multiparty Era, Coups, and Cold War Turkey",
+        range: "1946 to 1980",
+        color: "#0891b2",
+        accent: "#ca8a04",
+        top: "#cffafe",
+        mid: "#e4e1cc",
+        ground: "#596d6d",
+        scene: "ballot",
+        bigIdea: "Democracy arrived, then kept being interrupted by the military, deep-state violence, anti-minority attacks, and Cold War polarization.",
+        memory: "Remember: 1946 opened multiparty politics; 1960, 1971, and 1980 broke it.",
+        focus: ["Democrat Party", "NATO", "Istanbul Pogrom", "1960 coup", "Cyprus", "1971 memorandum", "1980 coup"],
+        power: "Multiparty elections, NATO alignment, and economic change pulled Turkey into the Cold War world.",
+        truth: "The era includes the Istanbul Pogrom, sectarian massacres, executions, torture, and a military constitution whose frame still matters.",
+        remember: "Turkey's democracy did not fail once. It was repeatedly reset by force.",
+        people: ["Adnan Menderes", "Cemal Gursel", "Kenan Evren", "Alparslan Turkes", "Makarios III"],
+        places: ["Istanbul", "Yassiada", "Cyprus", "Maras", "Corum", "Diyarbakir Prison No. 5"],
+        events: [
+          { date: "1946", sort: 1946, text: "Multiparty politics begins." },
+          { date: "1955", sort: 1955, text: "Istanbul Pogrom devastates the Greek minority." },
+          { date: "1960", sort: 1960, text: "Army overthrows Menderes; he is later executed." },
+          { date: "1974", sort: 1974, text: "Turkey invades Cyprus after a Greek-backed coup." },
+          { date: "1980", sort: 1980, text: "Kenan Evren leads the most repressive coup." }
+        ],
+        quiz: {
+          question: "Which event accelerated the collapse of Istanbul's Greek community?",
+          choices: ["The Orkhon inscriptions", "The Istanbul Pogrom of 1955", "The 2017 referendum", "The Treaty of Karlowitz"],
+          answer: 1,
+          why: "The PDF describes the 1955 pogrom as state-organized and devastating to the Greek community of Istanbul."
+        }
+      },
+      {
+        id: "long-war",
+        short: "Long War",
+        title: "Ozal, the PKK, and the Long War",
+        range: "1980s to 1990s",
+        color: "#15803d",
+        accent: "#b91c1c",
+        top: "#dff4df",
+        mid: "#e6dcc9",
+        ground: "#4d6d4c",
+        scene: "mountains",
+        bigIdea: "Economic opening, Kurdish insurgency, deep-state violence, Alevi trauma, Islamist politics, and earthquake failure reshaped modern Turkey.",
+        memory: "Remember: the 1990s are the era of liberalization and dirty war at the same time.",
+        focus: ["Ozal liberalization", "PKK insurgency", "Village destruction", "JITEM", "Susurluk", "Sivas", "1997 memorandum", "Marmara quake"],
+        power: "Turgut Ozal opened the economy and helped turn Turkey into a middle-income industrial power.",
+        truth: "The Kurdish war brought village destruction, disappearances, PKK abuses, and a deep-state network exposed by Susurluk.",
+        remember: "This era explains why the Kurdish question and mistrust of the state remain so emotionally charged.",
+        people: ["Turgut Ozal", "Abdullah Ocalan", "Necmettin Erbakan", "Aziz Nesin", "Hasret Gultekin"],
+        places: ["Southeast Turkey", "Sivas", "Susurluk", "Nairobi", "Izmit"],
+        events: [
+          { date: "1984", sort: 1984, text: "PKK begins armed insurgency." },
+          { date: "1993", sort: 1993, text: "Sivas Massacre kills Alevi intellectuals at the Madimak Hotel." },
+          { date: "1996", sort: 1996, text: "Susurluk crash exposes links among state, organized crime, and militants." },
+          { date: "1997", sort: 1997, text: "Postmodern coup forces Erbakan to resign." },
+          { date: "1999", sort: 1999, text: "Ocalan is captured; Marmara earthquake exposes state failure." }
+        ],
+        quiz: {
+          question: "What did the Susurluk scandal reveal?",
+          choices: ["A new alphabet policy", "A deep-state network linking police, politics, crime, and militants", "The first Turkic Muslim dynasty", "The end of the caliphate"],
+          answer: 1,
+          why: "A car crash exposed the connections that made the deep state visible to the public."
+        }
+      },
+      {
+        id: "akp",
+        short: "AKP",
+        title: "The Erdogan and AKP Era",
+        range: "2002 to PDF snapshot in May 2026",
+        color: "#4338ca",
+        accent: "#ea580c",
+        top: "#dddfff",
+        mid: "#e4d5bf",
+        ground: "#50576c",
+        scene: "city",
+        bigIdea: "The AKP era moves from EU-linked reform and economic growth into protest, purges, presidential centralization, economic crisis, and a contested 2026 political opening.",
+        memory: "Remember three phases: reform, breakdown, competitive authoritarianism.",
+        focus: ["AKP reforms", "Gezi", "Gulen split", "2016 coup attempt", "2017 presidency", "Political prisoners", "Imamoglu case", "PKK dissolution"],
+        power: "The first AKP decade reduced military tutelage, expanded some Kurdish rights, grew the economy, and aligned reforms with EU accession.",
+        truth: "After Gezi, the Gulen split, the 2016 coup attempt, and the 2017 referendum, the PDF frames Turkey as competitive authoritarian.",
+        remember: "The modern story is not static. It is a live struggle over courts, elections, Kurdish peace, and constitutional power.",
+        people: ["Recep Tayyip Erdogan", "Abdullah Gul", "Fethullah Gulen", "Selahattin Demirtas", "Osman Kavala", "Ekrem Imamoglu", "Devlet Bahceli"],
+        places: ["Istanbul", "Gezi Park", "Silivri", "Imrali", "Syria", "Ankara"],
+        events: [
+          { date: "2002", sort: 2002, text: "AKP wins power and begins EU-linked reform period." },
+          { date: "2013", sort: 2013, text: "Gezi protests and corruption crisis mark a turning point." },
+          { date: "2016", sort: 2016, text: "Coup attempt is followed by vast purges." },
+          { date: "2017", sort: 2017, text: "Referendum shifts Turkey to a hyper-presidential system." },
+          { date: "2025-2026", sort: 2025, text: "Imamoglu prosecution and PKK dissolution define the PDF's crisis frame." }
+        ],
+        quiz: {
+          question: "Which sequence best matches the PDF's AKP framing?",
+          choices: ["Reform, breakdown, competitive authoritarianism", "Empire, caliphate, beylik", "Tanzimat, Orkhon, Lausanne", "Only economic growth with no political shift"],
+          answer: 0,
+          why: "The PDF explicitly recommends distinguishing the 2002-2010 reform era, the 2010-2016 breakdown, and the 2016-present authoritarian phase."
+        }
+      }
+    ];
+
+    const identityCards = [
+      {
+        title: "Genetic reality",
+        text: "The PDF summarizes modern Anatolian Turks as mostly Anatolian, Balkan, Caucasus, and Near Eastern in ancestry, with a real but minority Inner Asian/Turkic component."
+      },
+      {
+        title: "Cultural reality",
+        text: "Turkish identity is language, state formation, religion, memory, and intermarriage. It is not pure-blood Turanism, and it is not absence of Central Asian inheritance."
+      },
+      {
+        title: "Anatolia before and after",
+        text: "Greek, Armenian, Assyrian, Jewish, Kurdish, Alevi, Laz, Circassian, Roma, Balkan, Arab, Georgian, and other communities are all part of the story."
+      },
+      {
+        title: "Religious diversity",
+        text: "Turkish Islam includes Sunni, Alevi, Bektashi, Sufi, Caferi, and secular Kemalist traditions, alongside Christian and Jewish minorities."
+      }
+    ];
+
+    const lenses = [
+      { label: "Anatolian and regional substrate", value: 85, color: "#0f766e" },
+      { label: "Inner Asian Turkic layer", value: 12, color: "#ca8a04" },
+      { label: "Variation by region and family", value: 100, color: "#b91c1c" }
+    ];
+
+    const ledger = [
+      {
+        id: "mixed-origins",
+        title: "Mixed origins",
+        text: "The PDF rejects racial purity stories. Turkic identity spread through language, power, migration, and absorption."
+      },
+      {
+        id: "devshirme",
+        title: "Devshirme",
+        text: "The child levy created elite mobility and the Janissaries, but also forced conversion and separation from families."
+      },
+      {
+        id: "alevi",
+        title: "Alevi and Qizilbash persecution",
+        text: "From Selim I to Dersim, Maras, Corum, and Sivas, the PDF treats anti-Alevi violence as a recurring state and social wound."
+      },
+      {
+        id: "genocides",
+        title: "Armenian, Assyrian, and Greek genocides",
+        text: "The PDF follows academic consensus that late Ottoman violence against Christian communities included genocide and ethnic engineering."
+      },
+      {
+        id: "kurdish",
+        title: "The Kurdish question",
+        text: "The conflict is framed as the longest-running fault line, rooted in denied identity and answered too often by military domination."
+      },
+      {
+        id: "ataturk",
+        title: "Ataturk in balance",
+        text: "The Republic's survival and reforms are real accomplishments. So are one-party rule, Dersim, minority expropriation, and speech taboos."
+      },
+      {
+        id: "coups",
+        title: "Coups and military tutelage",
+        text: "1960, 1971, 1980, and 1997 show a democracy repeatedly interrupted by guardians who claimed to protect the Republic."
+      },
+      {
+        id: "denial",
+        title: "Denial and public memory",
+        text: "The PDF treats denial of 1915, suppression of Kurdish identity, and criminalized historical speech as central problems in Turkish memory."
+      },
+      {
+        id: "akp-phases",
+        title: "AKP phases",
+        text: "Reform, breakdown, and competitive authoritarianism: the PDF warns against treating Erdogan's era as one unchanging block."
+      }
+    ];
+
+    const scenes = {
+      steppe: `
+        <defs><linearGradient id="g1" x1="0" x2="1"><stop stop-color="#2c4a45"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs>
+        <circle class="sun" cx="770" cy="105" r="54" fill="#facc15" opacity=".86"/>
+        <path class="cloud" d="M80 120c40-38 74-4 86 13 31-24 82 3 75 35H57c-14-21-3-37 23-48z" fill="#fff" opacity=".55"/>
+        <path d="M0 300 C170 190 310 245 440 185 C590 115 785 175 1000 110 L1000 520 L0 520 Z" fill="#506c5a" opacity=".48"/>
+        <path d="M0 360 C170 300 320 315 500 270 C690 225 810 270 1000 235 L1000 520 L0 520 Z" fill="#3f604b" opacity=".8"/>
+        <g class="rider" fill="#17211f">
+          <path d="M185 366c32-22 81-18 111 7l42-7 10 18-47 8c-12 29-71 34-108 18l-36 22-15-15 28-29z"/>
+          <circle cx="220" cy="348" r="13"/>
+          <path d="M232 357l20 33-17 8-18-35zM260 360l-8 37h-18l10-42z"/>
+          <path d="M277 349l39-28 7 11-38 32z"/>
+        </g>
+        <g fill="none" stroke="#17211f" stroke-width="5" opacity=".58">
+          <path d="M620 330c28-50 66-62 112-66"/>
+          <path d="M612 330c52-27 98-25 145-2"/>
+          <path d="M612 330h150"/>
+        </g>
+        <g transform="translate(675 238)" fill="#17312d" opacity=".78">
+          <rect x="0" y="0" width="12" height="92"/><rect x="34" y="14" width="12" height="78"/><rect x="68" y="0" width="12" height="92"/>
+          <path d="M0 0h80M0 32h80M0 64h80" stroke="#17312d" stroke-width="8"/>
+        </g>
+      `,
+      caravan: `
+        <circle class="sun" cx="820" cy="120" r="44" fill="#f97316" opacity=".78"/>
+        <path class="cloud" d="M110 110c34-28 66-11 82 9 22-19 65-4 70 25H82c-8-14 2-27 28-34z" fill="#fff" opacity=".48"/>
+        <path d="M0 325c155-80 300-85 445-30 125 47 295 30 555-70v295H0z" fill="#87724d" opacity=".5"/>
+        <path d="M0 380c250-46 420-35 620-70 180-31 260-12 380 18v192H0z" fill="#5f754f"/>
+        <g class="caravan" fill="#1d2a28">
+          <path d="M192 374c28-38 72-38 99 0l10 35H181z"/><circle cx="218" cy="418" r="13"/><circle cx="274" cy="418" r="13"/>
+          <path d="M330 388c18-25 48-25 68 0l18 21h-95z"/><circle cx="348" cy="419" r="10"/><circle cx="397" cy="419" r="10"/>
+          <path d="M460 368h120v48H460z"/><path d="M460 368l60-46 60 46z" fill="#7c3aed"/><circle cx="482" cy="426" r="9"/><circle cx="560" cy="426" r="9"/>
+        </g>
+        <g class="spark" fill="#fff7ed" opacity=".8">
+          <circle cx="624" cy="224" r="7"/><circle cx="650" cy="196" r="4"/><circle cx="690" cy="228" r="5"/><circle cx="710" cy="184" r="6"/>
+        </g>
+      `,
+      walls: `
+        <circle class="sun" cx="790" cy="112" r="48" fill="#fbbf24" opacity=".78"/>
+        <path d="M0 330c180-92 380-85 560-44 170 39 285 6 440-65v299H0z" fill="#556b55" opacity=".65"/>
+        <g fill="#76433a">
+          <rect x="120" y="245" width="650" height="142" rx="4"/>
+          <rect x="150" y="198" width="70" height="70"/><rect x="310" y="184" width="82" height="84"/><rect x="520" y="204" width="76" height="64"/><rect x="700" y="190" width="70" height="78"/>
+          <path d="M120 245h650v28H120z" fill="#4b2523"/>
+        </g>
+        <g fill="#1b2422">
+          <rect x="232" y="358" width="138" height="28"/><circle cx="260" cy="391" r="17"/><circle cx="344" cy="391" r="17"/>
+          <path d="M354 354l150-45 8 25-148 44z"/>
+        </g>
+        <g class="smoke" fill="#475569" opacity=".34">
+          <circle cx="525" cy="300" r="23"/><circle cx="554" cy="276" r="18"/><circle cx="590" cy="250" r="14"/>
+        </g>
+        <path class="banner" d="M648 202v-84h10v28c42-20 74 18 116-4v58c-42 22-75-16-116 4" fill="#b91c1c"/>
+      `,
+      dome: `
+        <circle class="sun" cx="798" cy="110" r="54" fill="#fde047" opacity=".78"/>
+        <path d="M0 356c190-48 330-48 520-5 190 43 315 17 480-42v211H0z" fill="#57755f"/>
+        <g fill="#31413f">
+          <rect x="210" y="314" width="460" height="88"/>
+          <path d="M260 314c45-95 315-95 360 0z" fill="#ca8a04"/>
+          <rect x="240" y="250" width="26" height="152"/><rect x="614" y="250" width="26" height="152"/>
+          <path d="M240 250l13-42 13 42zM614 250l13-42 13 42z" fill="#31413f"/>
+          <rect x="345" y="338" width="34" height="64"/><rect x="430" y="338" width="34" height="64"/><rect x="515" y="338" width="34" height="64"/>
+        </g>
+        <path class="ship" d="M95 420c80 26 160 26 240 0l-32 44H128z" fill="#1f2937"/><path d="M210 414V268l90 124H218z" fill="#f8fafc" opacity=".78"/>
+        <g class="spark" fill="#fff7ed">
+          <circle cx="455" cy="242" r="8"/><circle cx="490" cy="222" r="5"/><circle cx="526" cy="246" r="7"/>
+        </g>
+      `,
+      telegraph: `
+        <circle class="sun" cx="780" cy="112" r="48" fill="#f59e0b" opacity=".7"/>
+        <path d="M0 345c160-50 355-36 535-80 200-48 325-12 465 35v220H0z" fill="#66746d"/>
+        <g fill="none" stroke="#1f2937" stroke-width="8" stroke-linecap="round">
+          <path d="M138 222v210M500 174v258M840 218v214"/>
+          <path d="M118 250h760M128 286h720"/>
+        </g>
+        <g class="spark" fill="#2563eb">
+          <circle cx="265" cy="250" r="8"/><circle cx="395" cy="286" r="7"/><circle cx="640" cy="250" r="8"/><circle cx="724" cy="286" r="7"/>
+        </g>
+        <g fill="#4b5563">
+          <rect x="230" y="355" width="92" height="58"/><path d="M230 355l46-36 46 36z"/>
+          <rect x="610" y="342" width="122" height="72"/><path d="M610 342l60-42 62 42z"/>
+        </g>
+      `,
+      fracture: `
+        <circle class="sun" cx="800" cy="112" r="50" fill="#f87171" opacity=".66"/>
+        <path d="M0 342c180-62 336-48 510-10 190 42 330 15 490-55v243H0z" fill="#5b504c"/>
+        <path d="M420 140l42 92-50 42 70 55-38 92" fill="none" stroke="#7f1d1d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity=".82"/>
+        <g fill="#29302f">
+          <path d="M150 386c110 35 235 22 320-12l-46 54H202z"/>
+          <rect x="282" y="250" width="12" height="138"/><path d="M294 256l116 98H294z" fill="#e5e7eb" opacity=".74"/>
+        </g>
+        <g class="smoke" fill="#1f2937" opacity=".3">
+          <circle cx="560" cy="330" r="30"/><circle cx="602" cy="300" r="25"/><circle cx="640" cy="270" r="18"/>
+        </g>
+        <path class="banner" d="M650 222c40-28 82-14 132-42v92c-50 25-92 8-132 42z" fill="#7f1d1d" opacity=".86"/>
+      `,
+      republic: `
+        <circle class="sun" cx="790" cy="112" r="55" fill="#facc15" opacity=".82"/>
+        <path d="M0 355c165-45 350-38 515-4 210 44 330 16 485-42v211H0z" fill="#64705f"/>
+        <g fill="#ffffff" opacity=".95">
+          <rect x="210" y="268" width="500" height="126"/>
+          <path d="M190 268h540l-270-92z" fill="#dc2626"/>
+          <rect x="252" y="304" width="46" height="90" fill="#e5e7eb"/><rect x="360" y="304" width="46" height="90" fill="#e5e7eb"/><rect x="468" y="304" width="46" height="90" fill="#e5e7eb"/><rect x="576" y="304" width="46" height="90" fill="#e5e7eb"/>
+        </g>
+        <g fill="#17211f">
+          <rect x="132" y="340" width="130" height="78" rx="6"/><rect x="145" y="352" width="104" height="54" fill="#e2e8f0"/>
+          <path d="M150 382h90M150 366h70" stroke="#17211f" stroke-width="7"/>
+        </g>
+        <path class="banner" d="M690 190v120" stroke="#17211f" stroke-width="8"/><path d="M698 190c50-26 93 18 136-10v72c-43 25-86-16-136 10z" fill="#dc2626"/>
+      `,
+      ballot: `
+        <circle class="sun" cx="790" cy="110" r="48" fill="#facc15" opacity=".74"/>
+        <path d="M0 348c210-50 315-25 510-68 180-40 330-18 490 50v190H0z" fill="#5c7070"/>
+        <g fill="#ffffff" stroke="#16201f" stroke-width="8">
+          <rect x="170" y="262" width="220" height="138" rx="8"/>
+          <path d="M210 262v-52h138v52"/>
+          <path d="M224 330l38 38 82-94" fill="none" stroke="#0891b2" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g fill="#1f2937" opacity=".84">
+          <rect x="580" y="312" width="220" height="52"/><rect x="624" y="258" width="96" height="56"/>
+          <circle cx="625" cy="375" r="25"/><circle cx="755" cy="375" r="25"/>
+          <path d="M664 250l142-32 10 38-142 32z"/>
+        </g>
+        <g class="spark" fill="#f59e0b"><circle cx="478" cy="220" r="7"/><circle cx="526" cy="250" r="5"/><circle cx="500" cy="292" r="6"/></g>
+      `,
+      mountains: `
+        <circle class="sun" cx="805" cy="100" r="46" fill="#f59e0b" opacity=".76"/>
+        <path d="M0 374l170-170 118 128 112-170 156 206z" fill="#43564c"/>
+        <path d="M282 384l190-228 140 166 92-100 214 162z" fill="#35483f"/>
+        <path d="M0 410c180-35 310-25 525-45 190-18 315-12 475 20v135H0z" fill="#4d6d4c"/>
+        <path class="smoke" d="M540 328c48-80 92-60 132-126" fill="none" stroke="#94a3b8" stroke-width="18" stroke-linecap="round" opacity=".32"/>
+        <g fill="#1f2937">
+          <rect x="142" y="354" width="96" height="62"/><path d="M142 354l48-44 48 44z"/>
+          <rect x="704" y="346" width="120" height="70"/><path d="M704 346l60-45 60 45z"/>
+        </g>
+        <path class="spark" d="M270 280l24 26 52-62" fill="none" stroke="#facc15" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      `,
+      city: `
+        <circle class="sun" cx="810" cy="108" r="46" fill="#f97316" opacity=".72"/>
+        <path d="M0 364c170-58 330-52 520-20 190 32 320 12 480-48v224H0z" fill="#50576c"/>
+        <g fill="#1e293b">
+          <rect x="120" y="238" width="82" height="176"/><rect x="225" y="190" width="74" height="224"/><rect x="330" y="258" width="95" height="156"/><rect x="460" y="210" width="88" height="204"/><rect x="580" y="250" width="120" height="164"/><rect x="730" y="182" width="90" height="232"/>
+        </g>
+        <g class="bridge-light" fill="#f8fafc">
+          <circle cx="150" cy="270" r="5"/><circle cx="257" cy="224" r="5"/><circle cx="372" cy="290" r="5"/><circle cx="504" cy="240" r="5"/><circle cx="620" cy="280" r="5"/><circle cx="774" cy="214" r="5"/>
+        </g>
+        <path d="M110 414c190-130 420-130 610 0" fill="none" stroke="#cbd5e1" stroke-width="9"/>
+        <path d="M110 414c190-80 420-80 610 0" fill="none" stroke="#f97316" stroke-width="4" opacity=".8"/>
+        <g fill="#ffffff" opacity=".9"><rect x="822" y="286" width="74" height="120" rx="8"/><rect x="842" y="302" width="34" height="72" fill="#4338ca"/></g>
+      `
+    };
+
+    const state = {
+      era: 0,
+      tab: "era",
+      quizIndex: 0,
+      quizAnswered: false,
+      selectedOrder: [],
+      learned: new Set(JSON.parse(localStorage.getItem("turkHistoryLearned") || "[]")),
+      reviewed: new Set(JSON.parse(localStorage.getItem("turkHistoryReviewed") || "[]")),
+      correct: Number(localStorage.getItem("turkHistoryCorrect") || "0"),
+      attempts: Number(localStorage.getItem("turkHistoryAttempts") || "0")
+    };
+
+    const allQuizzes = eras.map((era, index) => ({ eraIndex: index, ...era.quiz }));
+
+    const eraStrip = document.getElementById("eraStrip");
+    const panelContent = document.getElementById("panelContent");
+    const stage = document.getElementById("stage");
+    const eraScene = document.getElementById("eraScene");
+    const masteryText = document.getElementById("masteryText");
+    const masteryMeter = document.getElementById("masteryMeter");
+
+    function saveProgress() {
+      localStorage.setItem("turkHistoryLearned", JSON.stringify([...state.learned]));
+      localStorage.setItem("turkHistoryReviewed", JSON.stringify([...state.reviewed]));
+      localStorage.setItem("turkHistoryCorrect", String(state.correct));
+      localStorage.setItem("turkHistoryAttempts", String(state.attempts));
+    }
+
+    function setTheme(era) {
+      document.documentElement.style.setProperty("--accent", era.color);
+      document.documentElement.style.setProperty("--accent-2", era.accent);
+      document.documentElement.style.setProperty("--stage-top", era.top);
+      document.documentElement.style.setProperty("--stage-mid", era.mid);
+      document.documentElement.style.setProperty("--stage-ground", era.ground);
+    }
+
+    function renderEraStrip() {
+      eraStrip.innerHTML = eras.map((era, index) => `
+        <button class="era-button" type="button" data-era="${index}" aria-current="${index === state.era}" style="--era-color:${era.color}">
+          <span class="num">${String(index + 1).padStart(2, "0")}</span>
+          <span class="name">${era.short}</span>
+        </button>
+      `).join("");
+    }
+
+    function renderProgress() {
+      const count = state.learned.size;
+      masteryText.textContent = `${count}/${eras.length}`;
+      masteryMeter.style.setProperty("--progress", `${Math.round((count / eras.length) * 100)}%`);
+      const score = document.getElementById("quizScore");
+      if (score) {
+        score.textContent = `${state.correct}/${state.attempts || 0}`;
+      }
+    }
+
+    function renderCurrentEra() {
+      const era = eras[state.era];
+      setTheme(era);
+      renderEraStrip();
+      eraScene.innerHTML = scenes[era.scene];
+      document.getElementById("eraRange").textContent = era.range;
+      document.getElementById("eraTitle").textContent = era.title;
+      document.getElementById("eraBigIdea").textContent = era.bigIdea;
+      document.getElementById("eraNumber").textContent = String(state.era + 1).padStart(2, "0");
+      document.getElementById("memoryHook").textContent = era.memory;
+      document.getElementById("focusList").innerHTML = era.focus.map(item => `<li>${item}</li>`).join("");
+      document.getElementById("markEra").textContent = state.learned.has(era.id) ? "Learned" : "Mark Learned";
+      stage.classList.remove("flash");
+      void stage.offsetWidth;
+      stage.classList.add("flash");
+      renderPanel();
+      renderProgress();
+    }
+
+    function renderPanel() {
+      document.querySelectorAll(".tab-button").forEach(btn => {
+        btn.setAttribute("aria-selected", String(btn.dataset.tab === state.tab));
+      });
+      if (state.tab === "era") renderEraPanel();
+      if (state.tab === "quiz") renderQuizPanel();
+      if (state.tab === "order") renderOrderPanel();
+      if (state.tab === "identity") renderIdentityPanel();
+      if (state.tab === "ledger") renderLedgerPanel();
+    }
+
+    function renderEraPanel() {
+      const era = eras[state.era];
+      panelContent.innerHTML = `
+        <div class="era-layout">
+          <div>
+            <div class="fact-grid">
+              <article class="fact-card"><h3>Power move</h3><p>${era.power}</p></article>
+              <article class="fact-card"><h3>Hard truth</h3><p>${era.truth}</p></article>
+              <article class="fact-card"><h3>Memory lock</h3><p>${era.remember}</p></article>
+            </div>
+            <ul class="event-list">
+              ${era.events.map(event => `
+                <li class="event-card">
+                  <span class="date-badge">${event.date}</span>
+                  <p>${event.text}</p>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+          <div class="mini-grid">
+            <article class="mini-card"><h3>People</h3><div class="tag-cloud">${era.people.map(person => `<span class="tag">${person}</span>`).join("")}</div></article>
+            <article class="mini-card"><h3>Places</h3><div class="tag-cloud">${era.places.map(place => `<span class="tag">${place}</span>`).join("")}</div></article>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuizPanel() {
+      const q = allQuizzes[state.quizIndex % allQuizzes.length];
+      const sourceEra = eras[q.eraIndex];
+      panelContent.innerHTML = `
+        <div class="quiz-layout">
+          <article class="quiz-card">
+            <p class="panel-label">${sourceEra.short} question</p>
+            <h3>${q.question}</h3>
+            <div class="choices">
+              ${q.choices.map((choice, index) => `<button class="choice-button" type="button" data-choice="${index}">${choice}</button>`).join("")}
+            </div>
+            <p class="feedback" id="quizFeedback"></p>
+            <button class="command-button primary" type="button" id="nextQuiz">Next Question</button>
+          </article>
+          <aside class="side-panel">
+            <p class="panel-label">Recall score</p>
+            <p class="side-number" id="quizScore">${state.correct}/${state.attempts || 0}</p>
+            <p class="small-copy">${sourceEra.memory}</p>
+          </aside>
+        </div>
+      `;
+    }
+
+    function shuffle(list) {
+      return list.map(value => ({ value, sort: Math.random() })).sort((a, b) => a.sort - b.sort).map(item => item.value);
+    }
+
+    function renderOrderPanel() {
+      const era = eras[state.era];
+      const shuffled = shuffle(era.events);
+      state.selectedOrder = [];
+      panelContent.innerHTML = `
+        <div class="quiz-card">
+          <p class="panel-label">${era.short} chronology</p>
+          <h3>Build the era in order</h3>
+          <div class="order-board">
+            <div class="chip-area" id="availableEvents">
+              ${shuffled.map((event, index) => `<button class="chip-button" type="button" data-index="${index}" data-sort="${event.sort}"><strong>${event.date}</strong><br>${event.text}</button>`).join("")}
+            </div>
+            <div class="chip-area" id="chosenEvents"></div>
+          </div>
+          <p class="feedback" id="orderFeedback"></p>
+          <button class="command-button primary" type="button" id="checkOrder">Check Order</button>
+          <button class="command-button" type="button" id="resetOrder">Reset Order</button>
+        </div>
+      `;
+    }
+
+    function renderIdentityPanel() {
+      panelContent.innerHTML = `
+        <div class="identity-layout">
+          <div>
+            <div class="lens-bars">
+              ${lenses.map(lens => `
+                <div class="lens-row">
+                  <span>${lens.label}</span>
+                  <span class="bar"><span style="--w:${lens.value}%;--c:${lens.color}"></span></span>
+                  <span>${lens.value}%</span>
+                </div>
+              `).join("")}
+            </div>
+            <div class="identity-list">
+              ${identityCards.map(card => `<article class="identity-card"><h3>${card.title}</h3><p>${card.text}</p></article>`).join("")}
+            </div>
+          </div>
+          <aside class="side-panel">
+            <p class="panel-label">Identity sentence</p>
+            <p class="small-copy">Modern Turks are Anatolian people with Central Asian linguistic and political inheritance, shaped by a millennium of intermarriage, conversion, empire, migration, and memory.</p>
+          </aside>
+        </div>
+      `;
+    }
+
+    function renderLedgerPanel() {
+      panelContent.innerHTML = `
+        <div class="ledger-layout">
+          <div class="ledger-list">
+            ${ledger.map(item => `
+              <article class="ledger-card ${state.reviewed.has(item.id) ? "reviewed" : ""}">
+                <h3>${item.title}</h3>
+                <p>${item.text}</p>
+                <button class="command-button" type="button" data-review="${item.id}">${state.reviewed.has(item.id) ? "Reviewed" : "Mark Reviewed"}</button>
+              </article>
+            `).join("")}
+          </div>
+          <aside class="side-panel">
+            <p class="panel-label">Reviewed</p>
+            <p class="side-number">${state.reviewed.size}/${ledger.length}</p>
+            <p class="small-copy">The ledger keeps difficult truths visible beside achievements, which is the PDF's main ethical rhythm.</p>
+          </aside>
+        </div>
+      `;
+    }
+
+    function goToEra(index) {
+      state.era = (index + eras.length) % eras.length;
+      if (state.tab === "order") state.selectedOrder = [];
+      renderCurrentEra();
+    }
+
+    document.addEventListener("click", event => {
+      const eraButton = event.target.closest("[data-era]");
+      if (eraButton) {
+        goToEra(Number(eraButton.dataset.era));
+        return;
+      }
+
+      const tabButton = event.target.closest("[data-tab]");
+      if (tabButton) {
+        state.tab = tabButton.dataset.tab;
+        renderPanel();
+        return;
+      }
+
+      const choiceButton = event.target.closest("[data-choice]");
+      if (choiceButton && !state.quizAnswered) {
+        const q = allQuizzes[state.quizIndex % allQuizzes.length];
+        const picked = Number(choiceButton.dataset.choice);
+        state.quizAnswered = true;
+        state.attempts += 1;
+        const correct = picked === q.answer;
+        if (correct) state.correct += 1;
+        choiceButton.classList.add(correct ? "correct" : "wrong");
+        document.querySelectorAll("[data-choice]").forEach(btn => {
+          if (Number(btn.dataset.choice) === q.answer) btn.classList.add("correct");
+        });
+        document.getElementById("quizFeedback").textContent = `${correct ? "Correct." : "Not quite."} ${q.why}`;
+        saveProgress();
+        renderProgress();
+        return;
+      }
+
+      const reviewButton = event.target.closest("[data-review]");
+      if (reviewButton) {
+        const id = reviewButton.dataset.review;
+        if (state.reviewed.has(id)) state.reviewed.delete(id);
+        else state.reviewed.add(id);
+        saveProgress();
+        renderLedgerPanel();
+        return;
+      }
+
+      const chipButton = event.target.closest(".chip-button");
+      if (chipButton && chipButton.dataset.sort) {
+        if (chipButton.classList.contains("picked")) return;
+        const chosen = document.getElementById("chosenEvents");
+        chipButton.classList.add("picked");
+        chosen.appendChild(chipButton);
+        state.selectedOrder.push(Number(chipButton.dataset.sort));
+        return;
+      }
+    });
+
+    document.getElementById("prevEra").addEventListener("click", () => goToEra(state.era - 1));
+    document.getElementById("nextEra").addEventListener("click", () => goToEra(state.era + 1));
+    document.getElementById("markEra").addEventListener("click", () => {
+      const id = eras[state.era].id;
+      if (state.learned.has(id)) state.learned.delete(id);
+      else state.learned.add(id);
+      saveProgress();
+      renderCurrentEra();
+    });
+
+    document.getElementById("resetProgress").addEventListener("click", () => {
+      state.learned.clear();
+      state.reviewed.clear();
+      state.correct = 0;
+      state.attempts = 0;
+      saveProgress();
+      renderCurrentEra();
+    });
+
+    panelContent.addEventListener("click", event => {
+      if (event.target.id === "nextQuiz") {
+        state.quizIndex = (state.quizIndex + 1) % allQuizzes.length;
+        state.quizAnswered = false;
+        renderQuizPanel();
+      }
+
+      if (event.target.id === "checkOrder") {
+        const era = eras[state.era];
+        const sorted = [...era.events].sort((a, b) => a.sort - b.sort).map(event => event.sort);
+        const picked = state.selectedOrder;
+        const feedback = document.getElementById("orderFeedback");
+        if (picked.length !== sorted.length) {
+          feedback.textContent = "Pick every event before checking.";
+          return;
+        }
+        const correct = picked.every((value, index) => value === sorted[index]);
+        feedback.textContent = correct ? "Correct. This era is locked in." : "Close, but the order is off. Reset this tab and try the sequence again.";
+      }
+
+      if (event.target.id === "resetOrder") {
+        renderOrderPanel();
+      }
+    });
+
+    renderCurrentEra();
+  </script>
+</body>
+</html>
